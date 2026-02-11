@@ -1,0 +1,52 @@
+<ng-container *ngIf="students">
+  <div class="card w-75 text-center m-auto mt-5">
+    <div class="card-body">
+      <table class="table">
+        <thead class="table table-dark">
+        <tr>
+          <ng-container *ngFor="let object of Object.keys(students[0])">
+            <th scope="col">{{object | uppercase}}</th>
+          </ng-container>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngFor="let student of students ">
+          <!-- *** Use the Custom Pipe in a Template  -->
+          <tr>
+            <td>
+              {{ student.id | number }}
+            </td>
+            <td>
+              Default : {{ student.name  }}
+              <br/>
+              reverseText : {{ student.name | reverseText }} <!-- It will go get transform(...) function -->
+            </td>
+            <td>
+              Default : {{ student.year }}
+              <br/>
+              iconYear : <img width="30" [src]="student.year | iconYear" alt="">
+              <br/>
+              startYear : {{student.year | starYear }}
+            </td>
+            <td>
+              {{ student.birthday | date : 'shortDate'}}
+            </td>
+            <td>
+              {{ student.incomePerMonth | currency : 'THB'}}
+            </td>
+            <td>
+              {{ student.outcomePerMonth | currency : 'THB'}}
+            </td>
+            <!-- The PercentPipe is used for Formats a number as a percentage. -->
+            <td>
+              percent : {{ student.score | percent }}
+              <br/>
+              iconSore : <img width="30" [src]="student.score | iconSore" alt="">
+            </td>
+          </tr>
+        </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ng-container>

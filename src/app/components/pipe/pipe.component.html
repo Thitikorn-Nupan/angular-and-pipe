@@ -1,0 +1,124 @@
+<ng-container *ngIf="students">
+  <div class="card text-center m-auto mt-5">
+    <div class="card-body">
+      <!-- ***
+          Pipes are often used for formatting dates, numbers, and Strings and they can be customized to suit various needs.
+          In this article, we explain about how to use pipes in Angular with examples and related outputs for your reference.
+      -->
+      <table class="table">
+        <thead class="table table-dark">
+        <tr>
+          <ng-container *ngFor="let object of Object.keys(students[0])">
+            <th scope="col">{{object | uppercase}}</th>
+          </ng-container>
+          <th scope="col">Json</th>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngFor="let student of students ">
+          <!-- The Pipes in Angular are powerful features that transform data directly in your template. -->
+          <tr>
+            <!-- The DecimalPipe is used for Formats a number as a decimal. -->
+            <td>
+              Default : {{ student.id }}
+              <br/>
+              number : {{ student.id | number }}
+              <br/>
+              '1.2-2' : {{ student.id | number : '1.2-2'}}
+              <br/>
+            </td>
+
+
+            <!--
+                 ** UpperCasePipe & LowerCasePipe
+                 ** TitleCasePipe
+                 ** SlicePipe (The SlicePipe is used for Slices a string or array and returns a new sub string or sub array.)
+             -->
+            <td>
+              Default : {{ student.name  }}
+              <br/>
+              titlecase : {{ student.name | titlecase }}
+              <br/>
+              uppercase : {{ student.name | uppercase }}
+              <br/>
+              lowercase : {{ student.name | lowercase }}
+              <br/>
+              slice : {{ student.name | slice : 0:2 }} <!-- get element 0 to 3-->
+            </td>
+
+
+            <!-- -->
+            <td>{{ student.year }}</td>
+
+
+            <!-- -->
+            <td>
+              Default : {{ student.birthday }}
+              <br/>
+              fullDate :  {{ student.birthday | date : 'fullDate'}}
+              <br/>
+              shortDate : {{ student.birthday | date : 'shortDate'}}
+            </td>
+
+
+            <!-- The CurrencyPipe is used for Formats a number as currency. -->
+            <td>
+              Default : {{ student.incomePerMonth }}
+              <br/>
+              THB : {{ student.incomePerMonth | currency : 'THB'}}
+              <br/>
+              ฿ : {{ student.incomePerMonth | currency : '฿'}}
+            </td>
+
+
+            <!-- -->
+            <td>{{ student.outcomePerMonth }}</td>
+
+
+            <!-- The PercentPipe is used for Formats a number as a percentage. -->
+            <td>
+              Default : {{ student.score }}
+              <br/>
+              percent : {{ student.score | percent }}
+              <br/>
+              '1.2-2' : {{ student.score | percent :  '1.2-2' }}
+            </td>
+
+
+            <!-- JsonPipe (The JsonPipe is used for Converts a value into its JSON string representation.) -->
+            <td >
+              Default : {{ student }}
+              <br/>
+              json : {{ (student | json ).substring(0,25)+'...'}}
+            </td>
+          </tr>
+        </ng-container>
+        </tbody>
+      </table>
+
+      <br/>
+
+      <!-- *** KeyValuePipe The KeyValuePipe is used for Transforms an object or a Map into an array of key value pairs. -->
+      <table class="table w-50 m-auto">
+        <thead class="table table-dark">
+        <tr>
+          <th scope="col">Key</th>
+          <th scope="col">Value</th>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngFor="let object of students[0]  | keyvalue ">
+          <tr>
+            <td>
+              {{ object.key }} <!-- as id , name , ... -->
+            </td>
+            <td>
+              {{ object.value }} <!-- as 1000 , john john , ... -->
+            </td>
+          </tr>
+        </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ng-container>
